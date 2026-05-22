@@ -1,0 +1,60 @@
+.pageTitleContainer {
+  .pageTitle {
+    font-size: 2em;
+    margin: 0;
+  }
+  .pageTitle span {
+    font-weight: 400;
+  }
+
+  .breadcrumb {
+    // text-align: right;
+    margin-top: 42px;
+    float:right;
+  }
+
+  .pageTitleLasIcon {
+    font-size: 17px;
+    margin-right: 5px;
+    position: relative;
+    top: 2px;
+  }
+
+  @media (max-width: 767px) {
+    .pageTitle {
+      padding: 0px;
+      font-size: 24px;
+    }
+    .breadcrumb {
+      text-align: left;
+      margin-top: 0px !important;
+      padding: 0px;
+      padding-bottom: 10px;
+    }
+  } /*End 767*/
+} //End .pageTitleContainer
+
+.mobile-web-view-container {
+  @media (max-width: 576px) {
+    .pageTitleContainer {
+      margin:-10px;
+      margin-bottom:10px;
+      // position:fixed;
+      // width:100%;
+      p,
+      .breadcrumb {
+        display: none;
+      }
+      .pageTitle {
+        // font-weight: 400;
+        // span{font-weight: inherit;}
+        font-weight: 500;
+        font-size: 14px;
+        text-align: center;
+        background: @primary-color;
+        padding: 10px 5px;
+        color: #fff;
+      }
+    } //End pageTitleContainer
+  } /*End 576*/
+} //End mobile-web-view-container

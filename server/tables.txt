@@ -1,0 +1,326 @@
+CREATE TABLE bi_users(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	first_name text DEFAULT NULL,
+	last_name text DEFAULT NULL,
+	username text DEFAULT NULL,
+  password text DEFAULT NULL,
+	contact_number text DEFAULT NULL,
+	email text DEFAULT NULL,
+	address text DEFAULT NULL,
+	company_ref_ids text DEFAULT NULL,
+	branch_ref_ids text DEFAULT NULL,
+	profileImage text DEFAULT NULL,
+  role text DEFAULT NULL,
+  status text DEFAULT NULL,
+	approve_status text DEFAULT NULL,
+	current_login  text DEFAULT NULL,
+	last_login  text DEFAULT NULL,
+	second_last_login  text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+	inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+	updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_users_role(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+  role text DEFAULT NULL,
+	description text DEFAULT NULL,
+	permission_ref_ids text DEFAULT NULL,
+	hideForOthers text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_users_permission(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+  permission text DEFAULT NULL,
+	description text DEFAULT NULL
+);
+
+CREATE TABLE bi_users_status(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	status text DEFAULT NULL,
+	description text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_list_country(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	country_name text DEFAULT NULL,
+	country_abbr text DEFAULT NULL,
+	country_desc text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_list_region(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	country_ref_id text DEFAULT NULL,
+	region_name text DEFAULT NULL,
+	region_abbr text DEFAULT NULL,
+	region_desc text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_list_city( 
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	country_ref_id text DEFAULT NULL,
+	region_ref_id text DEFAULT NULL,
+	city_name text DEFAULT NULL,
+	city_abbr text DEFAULT NULL,
+	city_desc text DEFAULT NULL,
+	attraction_summer text DEFAULT NULL,
+	attraction_winter text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_list_general_bank(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	bank_title text DEFAULT NULL,
+	bank_abbr text DEFAULT NULL,
+	bank_desc text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_list_transport(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	transport_name text DEFAULT NULL,
+	transport_abbr text DEFAULT NULL,
+	transport_desc text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_list_transport_model(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	transport_ref_id text DEFAULT NULL,
+	vehicle_model text DEFAULT NULL,
+	no_of_people text DEFAULT NULL,
+	model_desc text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_list_transport_fuel(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	transport_ref_id text DEFAULT NULL,
+	fuel_cost text DEFAULT NULL,
+	fuel_desc text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_itinerary(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	it_number text DEFAULT NULL,
+	it_name text DEFAULT NULL,
+	it_desc text DEFAULT NULL,
+	day_range text DEFAULT NULL,
+	country_ref_id text DEFAULT NULL,
+	region_ref_id text DEFAULT NULL,
+	feature_image text DEFAULT NULL,
+	other_images text DEFAULT NULL,
+	days_field_table_ref_id text DEFAULT NULL,
+	company_ref_id text DEFAULT NULL,
+	branch_ref_id text DEFAULT NULL,
+	is_default_company text DEFAULT NULL,
+	status text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_itinerary_days_field(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	it_ref_id text DEFAULT NULL,
+	city_ref_id text DEFAULT NULL,
+	attraction text DEFAULT NULL
+);
+
+CREATE TABLE bi_companies(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	is_default text DEFAULT NULL,
+	default_branch_ref_id text DEFAULT NULL,
+	company_name text DEFAULT NULL,
+	company_phone text DEFAULT NULL,
+	company_mobile text DEFAULT NULL,
+	company_email text DEFAULT NULL,
+	company_address text DEFAULT NULL,
+	company_logo text DEFAULT NULL,
+	branches_data text DEFAULT NULL,
+	branches_ref_ids text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_companies_branches(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	is_default text DEFAULT NULL,
+	company_ref_id text DEFAULT NULL,
+	branch text DEFAULT NULL,
+	phone_number text DEFAULT NULL,
+	mobile_number text DEFAULT NULL,
+	email text DEFAULT NULL,
+	address text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_coa_account_type(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	type text DEFAULT NULL,
+	nature text DEFAULT NULL
+);
+
+CREATE TABLE bi_coa_account_category(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	category text DEFAULT NULL,
+	titleForDropdown text DEFAULT NULL,
+	account_type_ref_id text DEFAULT NULL
+);
+
+CREATE TABLE bi_coa_group(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	group_name text DEFAULT NULL,
+	group_desc text DEFAULT NULL,
+	reserve text DEFAULT NULL,
+	link_type text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_coa_sub_group(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	group_name text DEFAULT NULL,
+	group_desc text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+ 	inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_coa(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	ac_type_ref_id text DEFAULT NULL,
+	op_balance_date text DEFAULT NULL,
+	op_balance_dr text DEFAULT NULL,
+	op_balance_cr text DEFAULT NULL,
+	ac_name text DEFAULT NULL,
+	ac_abbr text DEFAULT NULL,
+	phone_number text DEFAULT NULL,
+	email text DEFAULT NULL,
+	address text DEFAULT NULL,
+	group_ref_id text DEFAULT NULL,
+	sub_group_ref_id text DEFAULT NULL,
+	description text DEFAULT NULL,
+	ac_category_ref_id text DEFAULT NULL,
+	ac_category_ref_id_joint text DEFAULT NULL,
+	default_ac text DEFAULT NULL,
+	company_ref_id text DEFAULT NULL,
+	branch_ref_id text DEFAULT NULL,
+	exp_cat_dropdown_ref_id text DEFAULT NULL,
+	insert_by_list text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_gj(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	voucher_no text DEFAULT NULL,
+	gj_date text DEFAULT NULL,
+	gj_ref_no text DEFAULT NULL,
+	led_ref_id text DEFAULT NULL,
+	company_ref_id text DEFAULT NULL,
+	branch_ref_id text DEFAULT NULL,
+	is_default_company text DEFAULT NULL,
+	amount text DEFAULT NULL,
+	entry_name text DEFAULT NULL,
+	type text DEFAULT NULL,
+	inserted_date text DEFAULT NULL,
+  inserted_time text DEFAULT NULL,
+	inserted_by text DEFAULT NULL,
+	updated_date text DEFAULT NULL,
+  updated_time text DEFAULT NULL,
+	updated_by text DEFAULT NULL
+);
+
+CREATE TABLE bi_gj_entries(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	gj_ref_id text DEFAULT NULL,
+	gj_date text DEFAULT NULL,
+	gj_ref_no text DEFAULT NULL,
+	gj_cross_ref_no text DEFAULT NULL,
+	led_ref_id text DEFAULT NULL,
+	company_ref_id text DEFAULT NULL,
+	branch_ref_id text DEFAULT NULL,
+	is_default_company text DEFAULT NULL,
+	account_ref_id text DEFAULT NULL,
+	debit text DEFAULT NULL,
+	credit text DEFAULT NULL,
+  description text DEFAULT NULL,
+	remarks text DEFAULT NULL
+);
